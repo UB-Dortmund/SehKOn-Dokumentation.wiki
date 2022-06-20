@@ -85,7 +85,7 @@ Der Datensatz ist um folgende Felder zu ergänzen:
 
 ```
     "catalog": [
-        "290"
+        "..."
     ],
     "version": "publischers_version",
     "other_version": [
