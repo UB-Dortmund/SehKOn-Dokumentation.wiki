@@ -80,3 +80,30 @@ HEADER: "Authorization: Bearer {API-KEY}"
 ```
 
 **Details folgen ;-)**
+
+Der Datensatz ist um folgende Felder zu ergänzen:
+
+```
+    "catalog": [
+        "290"
+    ],
+    "version": "publischers_version",
+    "other_version": [
+        {
+            "other_version_publisher_place": "...",
+            "other_version_file_format": "",
+            "other_version_license_text": "",
+            "other_version_uri": "",
+            "other_version_medium": "",
+            "csrf_token": "",
+            "other_version_version": "converted_version",
+            "other_version_additions": "",
+            "other_version_edition": "",
+            "other_version_note": "",
+            "other_version_issued": "...",
+            "other_version_publisher": "..."
+        }
+    ],
+
+```
+
