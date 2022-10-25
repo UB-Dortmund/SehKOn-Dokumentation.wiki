@@ -166,14 +166,22 @@ NOT FOUND: work resource '10.1515/abitech-2019-2005' not found!
 
 ## Ergänzen einer vorhandenen Ressource um eine neue umgesetzte Version
 
+Für das Ergänzen einer neuen Version zu einer bereits im System befindlichen Publikation, ist der Datensatz zur Verlagsversion um eine `other_version` anzureichern.
+
+```json
+...
+```
+
+Damit kann dann folgender `PUT`-Befehl ausgeführt werden:
+
 ```
 PUT https://sehkon.ub.tu-dortmund.de/mms/api/work/{ID}
 
 HEADER: "Content-Type: application/json"
 HEADER: "Authorization: Bearer {API-KEY}"
-```
 
-**Details folgen ;-)**
+BODY: JSON-Daten
+```
 
 ## Anlegen einer neuen Ressource im SehKOn
 
@@ -346,6 +354,10 @@ Der Datensatz ist um folgende Felder zu ergänzen:
     ]
 ```
 
+Unter `catalog` ist die ID zur Einrichtung anzugeben, also z.B. 290 für die UB Dortmund, 015 für die UB Leipzig oder 088 für die TU Dresden.
+
+Hinweis: Sollte der Datensatz bereits fertig sein und somit nicht noch in der Redaktionssicht bearbeitet werden, so sollte das Feld `editorial_status` den Wert `imported` oder `finalized` erhalten.
+
 ### Schritt 3: Anlegen einer neuen Ressource im SehKOn
 
 Um eine neue Ressource im SehKOn anzulegen, ist folgender Befehl auszuführen:
@@ -355,6 +367,8 @@ POST https://sehkon.ub.tu-dortmund.de/mms/api/work
 
 HEADER: "Content-Type: application/json"
 HEADER: "Authorization: Bearer {API-KEY}"
+
+BODY: JSON-Daten
 ```
 
 
