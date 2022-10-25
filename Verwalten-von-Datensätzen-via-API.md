@@ -31,12 +31,112 @@ Prüfe mittels einer API, ob eine Ressource (Verlagspublikation) bereits im SehK
 GET https://sehkon.ub.tu-dortmund.de/mms/api/work/978-3-8252-4959-5
 ```
 
-Rückgabe "eine Ressource existiert": 
+Rückgabe "eine Ressource existiert" inkl. LINK-HEADER für alle umgesetzten Manifestationen:
 
 ```
-200 OK 
-+ WORK in publishers_version 
-+ LINK-HEADER für alle umgesetzten Manifestationen 'Link: </api/work/29d8dc88-f369-4e54-9e8f-e786ce4d98f1>; rel="converted_version"'
+curl -v 'https://sehkon.ub.tu-dortmund.de/mms/api/work/978-3-8252-4959-5'
+...
+< HTTP/1.1 200 OK
+< Server: nginx/1.10.3
+< Date: Tue, 25 Oct 2022 07:29:17 GMT
+< Content-Type: application/json
+< Content-Length: 5582
+< Connection: keep-alive
+< Link: </api/work/29d8dc88-f369-4e54-9e8f-e786ce4d98f1>; rel="converted_version"
+< Access-Control-Allow-Origin: *
+< Strict-Transport-Security: max-age=15768000
+...
+{
+    "license_text": "",
+    "number_of_volumes": "",
+    "subtitle": "",
+    "publisher": "Budrich",
+    "changed": "2019-01-23 11:51:01.133",
+    "sehkon_classification": [
+        "22.1"
+    ],
+    "created": "2019-01-23 11:47:12.058",
+    "person": [
+        {
+            "role": [
+                "edt"
+            ],
+            "orcid": "",
+            "gnd": "",
+            "csrf_token": "",
+            "name": "Sturm, Tanja"
+        }
+    ],
+    "version": "publischers_version",
+    "issued": "2018",
+    "is_part_of": [
+        {
+            "is_part_of_id": "",
+            "host_title": "UTB",
+            "csrf_token": "",
+            "volume": "4959: Erziehungswissenschaft, Sonderp\u00e4dagogik"
+        }
+    ],
+    "number_of_pages": "334",
+    "uri": "https://sfbs.tu-dortmund.de/handle/sfbs/3123",
+    "language": [
+        "ger"
+    ],
+    "ISBN": [
+        "978-3-8252-4959-5",
+        "3-8252-4959-X"
+    ],
+    "owner": [
+        "birgit.koehler-kilian@tu-dortmund.de"
+    ],
+    "medium": "OnlineRessource",
+    "license": "",
+    "editorial_status": "processed",
+    "abstract": [
+        {
+            "address": "",
+            "language": "",
+            "content": "Das Handbuch stellt zentrale Diskurse und theoretische Grundlagen zur schulischen Inklusion aus einer sozialwissenschaftlich gepr\u00e4gten p\u00e4dagogischen Perspektive dar. Es besch\u00e4ftigt sich mit Fragen von Inklusion und Exklusion im Bildungsbereich und bietet eine Einf\u00fchrung in die Thematik wie auch eine Reflexionsfolie f\u00fcr die Praxis schulischer Inklusion. Ein Grundlagenwerk f\u00fcr alle, die im Bereich Schule arbeiten.",
+            "csrf_token": "",
+            "shareable": false
+        }
+    ],
+    "work_id": "21a44f26-60c8-455f-ab5d-522d248147f0",
+    "publisher_place": "Opladen; Toronto",
+    "edition": "",
+    "keyword": [
+        ""
+    ],
+    "other_version": [
+        {
+            "other_version_additions": "",
+            "other_version_note": "Das Werk ist zitierf\u00e4hig.",
+            "csrf_token": "",
+            "other_version_edition": "",
+            "other_version_file_format": "docx, pdf",
+            "other_version_issued": "2019",
+            "other_version_publisher": "Univ.-Bibliothek",
+            "other_version_id": "29d8dc88-f369-4e54-9e8f-e786ce4d98f1",
+            "other_version_version": "converted_version",
+            "other_version_publisher_place": "Dortmund",
+            "other_version_uri": "https://sfbs.tu-dortmund.de/handle/sfbs/3123",
+            "other_version_license_text": "Die Dokumente liegen passwortgesch\u00fctzt auf dem Publikationsserver der UB Dortmund. Zugangsm\u00f6glichkeiten siehe \u201aRights\u2018 in der Langanzeige der Dokumentbeschreibung.",
+            "other_version_medium": "OnlineRessource"
+        }
+    ],
+    "id": "e0818ea5-d2a4-4365-bee6-8ef91b33b258",
+    "title": "Handbuch schulische Inklusion",
+    "publication_status": "published",
+    "DOI": [
+        ""
+    ],
+    "pubtype": "Monograph",
+    "catalog": [
+        "290"
+    ],
+    "license_management": "license_received"
+}
+...
 ```
 
 **Abfrage mittels DOI**
@@ -48,7 +148,18 @@ GET https://sehkon.ub.tu-dortmund.de/mms/api/work/10.1515/abitech-2019-2005
 Rückgabe "nichts gefunden": 
 
 ```
-404 NOT FOUND
+curl -v 'https://sehkon.ub.tu-dortmund.de/mms/api/work/10.1515/abitech-2019-2005'
+...
+< HTTP/1.1 404 NOT FOUND
+< Server: nginx/1.10.3
+< Date: Tue, 25 Oct 2022 07:49:43 GMT
+< Content-Type: text/plain
+< Content-Length: 63
+< Connection: keep-alive
+< Access-Control-Allow-Origin: *
+< 
+NOT FOUND: work resource '10.1515/abitech-2019-2005' not found! 
+...
 ```
 
 ## Ergänzen einer vorhandenen Ressource um eine neue umgesetzte Version
