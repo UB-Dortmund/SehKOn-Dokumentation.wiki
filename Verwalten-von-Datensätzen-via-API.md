@@ -1,4 +1,23 @@
-# Workflow "Verwalten von Datensätzen via API"
+# Datenmodell
+
+Die Grundidee im Datenmodell für den SehKOn besteht darin, dass zur erfassten Originalpublikation ggf. eine weitere Manifestation für die umgesetzte Version der Publikation erfasst wird. Dadurch entstehen also ggf. zwei Datensätze zur selben Publikation, aber mit unterschiedlichen Angaben zur Erscheinungsform.
+
+Es werden zwei Fälle unterschieden:
+
+1. Fall: Die Originalpublikation vom Verlag kann als E-Ressource (z.B. PDF-Datei) nachgenutzt werden.
+2. Fall: Die Originalpublikation wird (ggf. zusätzlich) in einer angemessenen Form aufbereitet und zur Verfügung gestellt.
+
+Im ersten Fall ist nur die Originalpublikation im System zu erfassen und ggf. mit Kommentaren zu versehen. Beispiel: https://sehkon.ub.tu-dortmund.de/mms/retrieve/Monograph/0337430f-b0ab-4dd3-8958-1a1657e5f490/
+
+Im zweiten Fall sind zusätzlich zur Originalpublikation noch Angaben zur Umsetzung zu machen. Beispiel: https://sehkon.ub.tu-dortmund.de/mms/retrieve/Monograph/47f1558b-752b-42a6-8bc4-390875ce9630/
+Hierzu sind im Formulat- bzw. Datensatzbereich "Andere Version" ("other_version") Daten zu Umsetzung zu hinterlegen. 
+
+[<img src="https://github.com/UB-Dortmund/SehKOn-Dokumentation/blob/master/SehKOn-MMS_Formular-Andere-Version.png" width="800" />](
+https://github.com/UB-Dortmund/SehKOn-Dokumentation/blob/master/SehKOn-MMS_Formular-Andere-Version.png)
+
+Das System erzeugt dann automatisch einen weiteren Datensatz für die "umgekehrte" Richtung. Für das genannte Beispiel also https://sehkon.ub.tu-dortmund.de/mms/retrieve/Monograph/5caabb69-be4a-43b0-b0f3-be348245e962/
+
+# Workflow
 
 ## Idee
 
