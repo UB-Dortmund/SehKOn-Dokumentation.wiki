@@ -175,7 +175,9 @@ HEADER: "Authorization: Bearer {API-KEY}"
 
 **Details folgen ;-)**
 
-## Ermittle Metadaten zur Verlagspublikation
+## Anlegen einer neuen Ressource im SehKOn
+
+### Schritt 1: Ermittle Metadaten zur Verlagspublikation
 
 **Fall: DOI**
 
@@ -316,22 +318,12 @@ liefert
 }
 ```
 
-## Anlegen einer neuen Ressource im SehKOn
-
-Um eine neue Ressource im SehKOn anzulegen, ist folgender Befehl auszuführen:
-
-```
-POST https://sehkon.ub.tu-dortmund.de/mms/api/work
-
-HEADER: "Content-Type: application/json"
-HEADER: "Authorization: Bearer {API-KEY}"
-```
-
-**Details folgen ;-)**
+### Schritt 2: Anreichern um die Daten zur umgesetzen Version
 
 Der Datensatz ist um folgende Felder zu ergänzen:
 
 ```json
+    ...
     "catalog": [
         "..."
     ],
@@ -351,7 +343,18 @@ Der Datensatz ist um folgende Felder zu ergänzen:
             "other_version_issued": "...",
             "other_version_publisher": "..."
         }
-    ],
+    ]
+```
+
+### Schritt 3: Anlegen einer neuen Ressource im SehKOn
+
+Um eine neue Ressource im SehKOn anzulegen, ist folgender Befehl auszuführen:
 
 ```
+POST https://sehkon.ub.tu-dortmund.de/mms/api/work
+
+HEADER: "Content-Type: application/json"
+HEADER: "Authorization: Bearer {API-KEY}"
+```
+
 
