@@ -169,8 +169,29 @@ NOT FOUND: work resource '10.1515/abitech-2019-2005' not found!
 Für das Ergänzen einer neuen Version zu einer bereits im System befindlichen Publikation, ist der Datensatz zur Verlagsversion um eine `other_version` anzureichern.
 
 ```json
-...
+{
+    "catalog": [
+        "..."
+    ],
+     "other_version": [
+        {
+            "other_version_publisher_place": "...",
+            "other_version_file_format": "...",
+            "other_version_license_text": "",
+            "other_version_uri": "...",
+            "other_version_medium": "...",
+            "other_version_version": "converted_version",
+            "other_version_additions": "",
+            "other_version_edition": "",
+            "other_version_note": "...",
+            "other_version_issued": "...",
+            "other_version_publisher": "..."
+        }
+    ]
+}
 ```
+Unter `catalog` ist die ID zur Einrichtung anzugeben, also z.B. 290 für die UB Dortmund, 015 für die UB Leipzig oder 088 für die TU Dresden.
+Ferner sind die Felder `"other_version_version": "converted_version"`, `other_version_medium` sowie `other_version_publisher`, `other_version_publisher_place` und `other_version_issued` möglichst zu befüllen.
 
 Damit kann dann folgender `PUT`-Befehl ausgeführt werden:
 
@@ -335,7 +356,6 @@ Der Datensatz ist um folgende Felder zu ergänzen:
     "catalog": [
         "..."
     ],
-    "version": "publischers_version",
     "other_version": [
         {
             "other_version_publisher_place": "...",
@@ -343,7 +363,6 @@ Der Datensatz ist um folgende Felder zu ergänzen:
             "other_version_license_text": "",
             "other_version_uri": "",
             "other_version_medium": "",
-            "csrf_token": "",
             "other_version_version": "converted_version",
             "other_version_additions": "",
             "other_version_edition": "",
@@ -355,6 +374,7 @@ Der Datensatz ist um folgende Felder zu ergänzen:
 ```
 
 Unter `catalog` ist die ID zur Einrichtung anzugeben, also z.B. 290 für die UB Dortmund, 015 für die UB Leipzig oder 088 für die TU Dresden.
+Ferner sind die Felder `"other_version_version": "converted_version"`, `other_version_medium` sowie `other_version_publisher`, `other_version_publisher_place` und `other_version_issued` möglichst zu befüllen.
 
 Hinweis: Sollte der Datensatz bereits fertig sein und somit nicht noch in der Redaktionssicht bearbeitet werden, so sollte das Feld `editorial_status` den Wert `imported` oder `finalized` erhalten.
 
