@@ -331,7 +331,7 @@ HEADER: "Authorization: Bearer {API-KEY}"
 
 Der Datensatz ist um folgende Felder zu ergänzen:
 
-```
+```json
     "catalog": [
         "..."
     ],
