@@ -46,6 +46,9 @@ curl -v 'https://sehkon.ub.tu-dortmund.de/mms/api/work/978-3-8252-4959-5'
 < Access-Control-Allow-Origin: *
 < Strict-Transport-Security: max-age=15768000
 ...
+```
+und
+```json
 {
     "license_text": "",
     "number_of_volumes": "",
@@ -136,7 +139,6 @@ curl -v 'https://sehkon.ub.tu-dortmund.de/mms/api/work/978-3-8252-4959-5'
     ],
     "license_management": "license_received"
 }
-...
 ```
 
 **Abfrage mittels DOI**
@@ -183,6 +185,51 @@ Metadaten zu einem DOI werden über Crossref ermittelt.
 GET https://sehkon.ub.tu-dortmund.de/mms/api/work/metadata?doi=10.1515/abitech-2019-2005
 ```
 
+liefert 
+
+```json
+{
+    "person": [
+        {
+            "name": "Becker, Hans-Georg",
+            "role": [
+                "aut"
+            ]
+        },
+        {
+            "name": "Höhner, Kathrin",
+            "role": [
+                "aut"
+            ]
+        }
+    ],
+    "version": "publischers_version",
+    "issued": "2019-6-25",
+    "is_part_of": [
+        {
+            "volume": "39",
+            "page_last": "129",
+            "host_title": "ABI Technik",
+            "page_first": "122",
+            "issue": "2"
+        }
+    ],
+    "title": "Die ORCID-Integration der Technischen Universität Dortmund",
+    "publisher": "Walter de Gruyter GmbH",
+    "DOI": [
+        "10.1515/abitech-2019-2005"
+    ],
+    "sehkon_classification": [
+        ""
+    ],
+    "changed": "2022-10-25 09:59:44.072993",
+    "pubtype": "ArticleJournal",
+    "id": "ed55f281-def8-4d68-936f-35ff8d7ef2a5",
+    "editorial_status": "new",
+    "created": "2022-10-25 09:59:44.072993"
+}
+```
+
 **Fall: ISBN**
 
 Metadaten zu ISBNs werden aktuell über die SRU-Schnittstelle des GBV ermittelt.
@@ -192,10 +239,81 @@ GET https://sehkon.ub.tu-dortmund.de/mms/api/work/metadata/search?isbns=97808389
 ```
 
 Diese Abfrage liefert im Erfolgsfall eine "200 OK" und eine Liste mit CSL-formatierten Ergebnissen.
+
+```json
+[
+    {
+        "author": [
+            {
+                "family": "Coyle",
+                "given": "Karen"
+            }
+        ],
+        "id": "845236393",
+        "language": "eng",
+        "publisher": "ALA Editions, an imprint of the American Library Association",
+        "publisher-place": "Chicago",
+        "title": "FRBR, before and after : a look at our bibliographic models",
+        "type": "book"
+    }
+]
+```
+
 Nach Auswahl eines dieser Treffer, wird die dortige ID in einer weiteren Abfrage verwendet, um die Daten für den SehKOn kompatibel zu erhalten.
 
 ```
 GET https://sehkon.ub.tu-dortmund.de/mms/api/work/metadata?id=845236393
+```
+
+liefert
+
+```json
+{
+    "person": [
+        {
+            "name": "Coyle, Karen"
+        }
+    ],
+    "pages": "Online-Ressource (xv, 179 pages) illustrations",
+    "keyword": [
+        "FRBR (Conceptual model)"
+    ],
+    "id": "bd712d97-a99a-4b98-85a3-6fc648e7d524",
+    "title": "FRBR, before and after",
+    "OCLC": [
+        "930102338",
+        "ocn930102338"
+    ],
+    "subtitle": "a look at our bibliographic models",
+    "publisher": "ALA Editions, an imprint of the American Library Association",
+    "ISBN": [
+        "0838913644 (print)",
+        "9780838913642 (print)",
+        "0838913458 (print)",
+        "9780838913451 (print)",
+        "0838913652 (print)",
+        "9780838913659 (print)",
+        "0838913660 (print)",
+        "9780838913666 (print)"
+    ],
+    "changed": "2022-10-25 10:03:34.152303",
+    "ddc_subject": [
+        {
+            "label": "",
+            "id": "025.3/2"
+        }
+    ],
+    "pubtype": "Monograph",
+    "language": "eng",
+    "editorial_status": "new",
+    "place": "Chicago",
+    "note": [
+        "Karen Coyle",
+        "Includes bibliographical references (pages 161-172) and index",
+        "Online-Ausg."
+    ],
+    "created": "2022-10-25 10:03:34.152303"
+}
 ```
 
 ## Anlegen einer neuen Ressource im SehKOn
