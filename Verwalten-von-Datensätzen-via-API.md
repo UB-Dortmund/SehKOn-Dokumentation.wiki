@@ -199,6 +199,7 @@ Damit kann dann folgender `PUT`-Befehl ausgeführt werden:
 PUT https://sehkon.ub.tu-dortmund.de/mms/api/work/{ID}
 
 HEADER: "Content-Type: application/json"
+HEADER: "X-Client-ID: {CLIENT-ID}"
 HEADER: "Authorization: Bearer {API-KEY}"
 
 BODY: JSON-Daten
@@ -386,6 +387,7 @@ Um eine neue Ressource im SehKOn anzulegen, ist folgender Befehl auszuführen:
 POST https://sehkon.ub.tu-dortmund.de/mms/api/work
 
 HEADER: "Content-Type: application/json"
+HEADER: "X-Client-ID: {CLIENT-ID}"
 HEADER: "Authorization: Bearer {API-KEY}"
 
 BODY: JSON-Daten
